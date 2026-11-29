@@ -1,0 +1,16 @@
+# Generated data and outputs (rebuilt by run_analysis.py)
+data/raw/
+data/processed/
+outputs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
