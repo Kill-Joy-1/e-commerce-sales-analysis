@@ -20,7 +20,7 @@ from generate_data import RAW_PATH, generate  # noqa: E402
 ROOT = Path(__file__).parent
 PROCESSED_PATH = ROOT / "data" / "processed" / "orders_clean.csv"
 OUT_TABLES = ROOT / "outputs" / "tables"
-OUT_CHARTS = ROOT / "outputs" / "charts"
+OUT_CHARTS = ROOT / "docs" / "charts"  # committed to git so the README can show them
 
 
 def bar(data, x, y, title, path, horizontal=False):
@@ -102,6 +102,11 @@ def main():
         OUT_CHARTS / "profit_by_discount_band.png")
     bar(delivery, "delivery_type", "avg_rating", "Average rating by delivery type",
         OUT_CHARTS / "rating_by_delivery.png")
+    bar(payment.sort_values("aov_inr", ascending=False), "payment_method", "aov_inr",
+        "Average order value by payment method (INR)",
+        OUT_CHARTS / "aov_by_payment.png")
+    bar(category, "category", "return_rate_pct", "Return rate by category (%)",
+        OUT_CHARTS / "return_rate_by_category.png")
 
     # Console summary
     print("\n=== Cleaning log ===")
